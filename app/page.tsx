@@ -1,65 +1,114 @@
+"use client";
+import Link from "next/link";
 import Image from "next/image";
+import { motion } from "framer-motion";
+import ProductCard from "../components/ProductCard";
+import productsData from "../data/products.json";
+import type { Product } from "../types";
 
-export default function Home() {
+const products = productsData as Product[];
+const featured = products.filter((p) => p.featured);
+
+export default function HomePage() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <div style={{ paddingTop: "var(--nav-height)" }}>
+      {/* Hero */}
+      <section className="relative min-h-[90vh] flex items-center overflow-hidden">
+        <div className="absolute inset-0">
+          <Image
+            src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=1800&auto=format"
+            alt="Hero background"
+            fill
+            className="object-cover"
+            priority
+          />
+          <div className="absolute inset-0 bg-black/50" />
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+
+        <div className="relative z-10 max-w-7xl mx-auto px-6 py-24">
+          <motion.p
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+            className="text-xs tracking-[0.4em] uppercase mb-6"
+            style={{ color: "var(--color-gold)" }}
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+            New Collection {/* ← Update seasonally */}
+          </motion.p>
+          <motion.h1
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.2 }}
+            className="font-serif text-5xl md:text-7xl text-white font-light leading-tight mb-6 max-w-2xl"
           >
-            Documentation
-          </a>
+            Crafted for the{" "}
+            <span style={{ color: "var(--color-gold-light)" }}>Discerning</span>
+          </motion.h1>
+          <motion.p
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.4 }}
+            className="text-white/70 text-lg font-sans font-light mb-10 max-w-lg"
+          >
+            Explore our curated selection of premium goods, each chosen for its
+            quality and timeless appeal.
+          </motion.p>
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.6 }}
+          >
+            <Link
+              href="/products"
+              className="inline-block px-10 py-4 text-sm tracking-widest uppercase font-sans border border-white text-white hover:bg-white hover:text-black transition-all duration-300"
+            >
+              Shop Now
+            </Link>
+          </motion.div>
         </div>
-      </main>
+      </section>
+
+      {/* Featured products */}
+      <section className="max-w-7xl mx-auto px-6 py-24">
+        <div className="text-center mb-14">
+          <p className="text-xs tracking-[0.4em] uppercase gold-text mb-3">Handpicked</p>
+          <h2 className="font-serif text-4xl font-light">Featured Pieces</h2>
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+          {featured.map((p) => (
+            <ProductCard key={p.id} product={p} />
+          ))}
+        </div>
+        <div className="text-center mt-14">
+          <Link
+            href="/products"
+            className="inline-block px-10 py-3 text-sm tracking-widest uppercase border hover:border-gold hover:gold-text transition-all duration-200"
+            style={{ borderColor: "var(--color-border)" }}
+          >
+            View All
+          </Link>
+        </div>
+      </section>
+
+      {/* Value props */}
+      <section
+        className="border-y py-12"
+        style={{ borderColor: "var(--color-border)", backgroundColor: "var(--color-surface)" }}
+      >
+        <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+          {[
+            { title: "Premium Quality", desc: "Every item is carefully vetted for excellence" },
+            { title: "Secure Ordering", desc: "Order safely via WhatsApp with direct confirmation" },
+            { title: "Fast Delivery", desc: "Prompt dispatch to your doorstep" },
+          ].map((item) => (
+            <div key={item.title}>
+              <div className="w-8 h-px mx-auto mb-4" style={{ backgroundColor: "var(--color-gold)" }} />
+              <h3 className="font-serif text-xl mb-2">{item.title}</h3>
+              <p className="text-sm muted">{item.desc}</p>
+            </div>
+          ))}
+        </div>
+      </section>
     </div>
   );
 }

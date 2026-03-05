@@ -1,0 +1,62 @@
+[
+  {
+    "id": "1",
+    "name": "Classic Leather Tote",
+    "description": "Handcrafted full-grain leather tote bag. Timeless elegance meets everyday functionality. Perfect for the modern professional.",
+    "price": 85000,
+    "image": "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=800&auto=format",
+    "category": "Bags",
+    "quantity": 12,
+    "featured": true
+  },
+  {
+    "id": "2",
+    "name": "Silk Evening Wrap",
+    "description": "Pure mulberry silk wrap in a rich jewel tone. Versatile enough to be worn as a scarf, shawl or wrap.",
+    "price": 42000,
+    "image": "https://images.unsplash.com/photo-1601924994987-69e26d50dc26?w=800&auto=format",
+    "category": "Accessories",
+    "quantity": 8,
+    "featured": true
+  },
+  {
+    "id": "3",
+    "name": "Gold Link Bracelet",
+    "description": "18K gold-plated link bracelet. Adjustable clasp, suitable for all wrist sizes. A statement piece for every occasion.",
+    "price": 28000,
+    "image": "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=800&auto=format",
+    "category": "Jewelry",
+    "quantity": 20,
+    "featured": false
+  },
+  {
+    "id": "4",
+    "name": "Cashmere Turtleneck",
+    "description": "100% Grade A cashmere turtleneck sweater. Incredibly soft, lightweight warmth in a refined silhouette.",
+    "price": 95000,
+    "image": "https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=800&auto=format",
+    "category": "Clothing",
+    "quantity": 6,
+    "featured": true
+  },
+  {
+    "id": "5",
+    "name": "Crystal Perfume Bottle",
+    "description": "Artisanal crystal perfume bottle with hand-etched floral motif. A collector's piece for your vanity.",
+    "price": 35000,
+    "image": "https://images.unsplash.com/photo-1541643600914-78b084683702?w=800&auto=format",
+    "category": "Beauty",
+    "quantity": 15,
+    "featured": false
+  },
+  {
+    "id": "6",
+    "name": "Suede Ankle Boot",
+    "description": "Italian suede ankle boots with a stacked heel. Crafted for comfort without sacrificing style.",
+    "price": 120000,
+    "image": "https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=800&auto=format",
+    "category": "Shoes",
+    "quantity": 9,
+    "featured": false
+  }
+]
